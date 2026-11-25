@@ -1,0 +1,3 @@
+модель,accuracy,precision,recall,F1,F1 CV (train)
+Logistic Regression,0.7708,0.8375,0.6719,0.7456,0.7133
+Decision Tree (depth=6),0.7918,0.7848,0.804,0.7943,0.7727

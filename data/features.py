@@ -37,6 +37,10 @@ FEATURE_NAMES = [
     "num_suspicious_words",  # сколько разных подозрительных слов встретилось
 ]
 
+# Рекомендуемый набор после отбора признаков (notebooks/02_feature_selection_baseline.ipynb):
+# num_suspicious_words убран — дублирует has_suspicious_word (r = 0.93) и не добавляет качества.
+SELECTED_FEATURES = [f for f in FEATURE_NAMES if f != "num_suspicious_words"]
+
 
 def _get_host(url: str) -> str:
     """Достаёт хост из URL. Если схемы нет (example.com/path) — добавляет её для разбора."""
@@ -87,10 +91,11 @@ def get_features(url: str) -> dict:
     }
 
 
-def get_features_list(url: str) -> list:
-    """То же самое, но списком в порядке FEATURE_NAMES — удобно для model.predict([...])."""
+def get_features_list(url: str, names: list | None = None) -> list:
+    """То же самое, но списком — удобно для model.predict([...]).
+    По умолчанию порядок FEATURE_NAMES; для модели на отобранных признаках передайте names=SELECTED_FEATURES."""
     f = get_features(url)
-    return [f[name] for name in FEATURE_NAMES]
+    return [f[name] for name in (names or FEATURE_NAMES)]
 
 
 if __name__ == "__main__":
