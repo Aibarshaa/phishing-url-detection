@@ -1,0 +1,7 @@
+model,params,test_accuracy
+RandomForestClassifier,n_estimators=100,0.8513
+RandomForestClassifier,n_estimators=200,0.8508
+RandomForestClassifier,n_estimators=300,0.8517
+MLPClassifier (StandardScaler),"hidden_layer_sizes=(32,)",0.8303
+MLPClassifier (StandardScaler),"hidden_layer_sizes=(64, 32)",0.8377
+MLPClassifier (StandardScaler),"hidden_layer_sizes=(128, 64)",0.8478
